@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>الإحصائيات | Statistics</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #141E30, #243B55);
+    color: #fff;
+    text-align: center;
+}
+
+/* العنوان */
+h1 {
+    margin-top: 40px;
+    font-size: 40px;
+}
+
+/* الحاوية */
+.container {
+    max-width: 800px;
+    margin: auto;
+    padding: 30px;
+}
+
+/* الكروت */
+.card {
+    background: rgba(255,255,255,0.08);
+    padding: 25px;
+    margin: 20px 0;
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    transition: 0.3s;
+}
+.card:hover {
+    transform: scale(1.05);
+}
+
+/* الأرقام */
+.number {
+    font-size: 50px;
+    margin-top: 10px;
+    color: #00ffff;
+    text-shadow: 0 0 15px #00c6ff;
+}
+
+/* زر الرجوع */
+.btn {
+    margin-top: 30px;
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    border: none;
+    padding: 12px 25px;
+    border-radius: 12px;
+    font-size: 18px;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255,81,47,0.7);
+}
+</style>
+</head>
+
+<body>
+
+<h1>📊 الإحصائيات</h1>
+
+<div class="container">
+
+    <div class="card">
+        <h2>عدد الجلسات</h2>
+        <div id="sessions" class="number">0</div>
+    </div>
+
+    <div class="card">
+        <h2>عدد الدقائق</h2>
+        <div id="minutes" class="number">0</div>
+    </div>
+
+    <div class="card">
+        <h2>النقاط</h2>
+        <div id="points" class="number">0</div>
+    </div>
+
+    <button onclick="goBack()" class="btn">⬅️ رجوع</button>
+
+</div>
+
+<script>
+
+/* جلب البيانات */
+let sessions = localStorage.getItem("sessions") || 0;
+let minutes = localStorage.getItem("minutes") || 0;
+let points = localStorage.getItem("points") || 0;
+
+/* عرضها */
+document.getElementById("sessions").innerText = sessions;
+document.getElementById("minutes").innerText = minutes;
+document.getElementById("points").innerText = points;
+
+/* زر الرجوع */
+function goBack(){
+    window.location.href = "dashboard.html";
+}
+
+</script>
+
+</body>
+</html>

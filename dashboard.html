@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ذاكرة الطالب | Student Memory</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* تصميم فخم للطلاب */
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: #fff;
+    scroll-behavior: smooth;
+}
+
+/* شريط علوي */
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+.topbar h2 { margin: 0; font-weight: 700; font-size: 22px; }
+.topbar button {
+    padding: 10px 18px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00c6ff, #0072ff);
+    color: #fff;
+    margin-left: 10px;
+    transition: 0.3s;
+}
+.topbar button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(0,198,255,0.7);
+}
+
+/* الحاوية */
+.container { max-width: 700px; margin: 60px auto; padding: 40px 20px; text-align: center; }
+
+/* بطاقة المؤقت */
+.card {
+    background: rgba(255,255,255,0.05);
+    padding: 30px;
+    margin: 20px 0;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+    transition: 0.3s transform, 0.3s box-shadow;
+}
+.card:hover { 
+    transform: translateY(-5px) scale(1.02);
+    box-shadow: 0 12px 25px rgba(0,0,0,0.5);
+}
+
+#timer {
+    font-size: 80px;
+    margin: 25px 0;
+    font-weight: 700;
+    color: #00ffff;
+    text-shadow: 0 0 20px #00ffff, 0 0 40px #00c6ff;
+}
+
+/* الأزرار */
+.btn {
+    background: linear-gradient(45deg, #ff512f, #dd2476);
+    border: none;
+    color: #fff;
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 18px;
+    border-radius: 12px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+.btn:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px rgba(255,81,47,0.7), 0 0 25px rgba(221,36,118,0.5);
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <h2 id="welcome">مرحباً</h2>
+    <div>
+        <button onclick="toggleLang()">🌐 عربي / EN</button>
+        <button onclick="logout()">تسجيل خروج</button>
+    </div>
+</div>
+
+<div class="container">
+    <div class="card">
+        <h1 id="title">⏱️ المؤقت</h1>
+        <div id="timer">25:00</div>
+        <div>
+            <button onclick="start()" class="btn">▶️ ابدأ</button>
+            <button onclick="pause()" class="btn">⏸️ إيقاف</button>
+            <button onclick="reset()" class="btn">🔄 إعادة</button>
+            <button onclick="goStats()" class="btn">📊 الإحصائيات</button>
+        </div>
+    </div>
+</div>
+
+<script>
+/* عرض اسم المستخدم */
+if(localStorage.getItem("user")){
+    let user = localStorage.getItem("user");
+    document.getElementById("welcome").innerText = "مرحباً " + user;
+}
+
+/* تغيير اللغة */
+let lang = "ar";
+function toggleLang(){
+    lang = lang==="ar"?"en":"ar";
+    if(lang==="ar"){
+        document.body.dir = "rtl";
+        title.innerText = "⏱️ المؤقت";
+    }else{
+        document.body.dir = "ltr";
+        title.innerText = "⏱️ Timer";
+    }
+}
+
+/* نظام المؤقت والنقاط */
+let time = 1500; // 25 دقيقة
+let timer;
+let running=false;
+let sessions=0;
+let minutes=0;
+let points=0;
+let study=true;
+
+function updateDisplay(){
+    let m = Math.floor(time/60);
+    let s = time%60;
+    document.getElementById("timer").innerText =
+        (m<10?"0":"")+m+":"+(s<10?"0":"")+s;
+}
+
+/* دوال التحكم */
+function start(){
+    if(running) return;
+    running = true;
+    timer = setInterval(()=>{
+        time--;
+        minutes++;
+        updateDisplay();
+        if(time<=0){
+            clearInterval(timer);
+            running=false;
+            if(study){
+                sessions++;
+                points += 10;
+                time = 300; // 5 دقائق راحة
+                alert(lang==="ar"?"انتهت الجلسة! خذ 5 دقائق راحة 😎":"Session ended! Take 5 min break 😎");
+            }else{
+                alert(lang==="ar"?"انتهت الراحة! ارجع ذاكر 🔥":"Break ended! Back to study 🔥");
+                time = 1500;
+            }
+            study = !study;
+            updateDisplay();
+        }
+    },1000);
+}
+function pause(){ clearInterval(timer); running=false; }
+function reset(){ 
+    clearInterval(timer);
+    running=false;
+    time=1500; sessions=0; minutes=0; points=0; study=true;
+    updateDisplay();
+}
+function logout(){ localStorage.clear(); window.location.href="index.html"; }
+
+/* دالة الإحصائيات */
+function goStats(){
+    localStorage.setItem("sessions", sessions);
+    localStorage.setItem("minutes", minutes);
+    localStorage.setItem("points", points);
+    window.location.href = "stats.html";
+}
+
+updateDisplay();
+</script>
+
+</body>
+</html>

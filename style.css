@@ -1,0 +1,61 @@
+body {
+    margin: 0;
+    font-family: 'Cairo', sans-serif;
+    /* الخلفية */
+    background: url('https://wallpapersworld.org/wp-content/uploads/2023/12/%D8%AE%D9%84%D9%81%D9%8A%D8%A7%D8%AA-%D9%85%D8%B0%D8%A7%D9%83%D8%B1%D8%A9-%D9%88%D9%83%D8%AA%D8%A8-5.jpg') no-repeat center center fixed;
+    background-size: cover;
+    color: #fff;
+    scroll-behavior: smooth;
+    position: relative;
+}
+
+/* تدرج شفاف فوق الخلفية عشان النصوص تبين */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: -1;
+}
+
+.bg {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.card {
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    width: 300px;
+    backdrop-filter: blur(10px);
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 10px;
+    border: none;
+}
+
+button {
+    width: 95%;
+    padding: 10px;
+    margin-top: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #6b5000;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #222400;
+    color: white;
+}
